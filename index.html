@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tabish Sayyed — Platform Engineer</title>
+<meta name="description" content="Platform Engineer building internal developer platforms and fixing core engines. Kubernetes, AWS, Rust, Python. I merge code into the Delta Lake kernel and build GPU chargeback systems.">
+<link rel="canonical" href="https://tabishsayyed.shipstatic.com/">
+<meta name="theme-color" content="#eceef0">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tabish Sayyed — Platform Engineer">
+<meta property="og:description" content="Platform infrastructure that holds up under pressure. Rust, Kubernetes, AWS.">
+<meta property="og:url" content="https://tabishsayyed.shipstatic.com/">
+<meta property="og:image" content="https://tabishsayyed.shipstatic.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tabish Sayyed — Platform Engineer">
+<meta name="twitter:description" content="Platform infrastructure that holds up under pressure.">
+<meta name="twitter:image" content="https://tabishsayyed.shipstatic.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23111214'/><text x='50' y='69' font-size='46' font-family='Helvetica' font-weight='bold' text-anchor='middle' fill='%23fff'>TS</text></svg>">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Tabish Sayyed",
+  "jobTitle": "Platform Engineer",
+  "email": "mailto:tabishsayyed.302@gmail.com",
+  "url": "https://tabishsayyed.shipstatic.com/",
+  "image": "https://tabishsayyed.shipstatic.com/profile.jpg",
+  "address": { "@type": "PostalAddress", "addressLocality": "Ingolstadt", "addressCountry": "DE" },
+  "sameAs": [
+    "https://www.linkedin.com/in/tabish-9a033b200/",
+    "https://huggingface.co/SayyedTabish",
+    "https://github.com/Tabish0007"
+  ],
+  "knowsAbout": ["Kubernetes","Rust","Go","Python","AWS","Distributed Systems","Delta Lake","Platform Engineering"],
+  "alumniOf": [
+    { "@type": "CollegeOrUniversity", "name": "Technische Hochschule Ingolstadt" },
+    { "@type": "CollegeOrUniversity", "name": "University of Mumbai" }
+  ]
+}
+</script>
+<style>
+  :root{
+    --bg:#eceef0; --bg-2:#e5e8ea; --card:#ffffff; --ink:#111214; --ink-2:#26292c; --sub:#5c6167;
+    --line:#dcdfe2; --line-2:#c6cace; --dark:#111214; --dark-2:#17191b; --dark-sub:#9aa0a6;
+    --dark-line:rgba(255,255,255,.09); --max:900px; --ease:cubic-bezier(.16,1,.3,1);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;font-size:16px;overflow-x:hidden}
+  ::selection{background:#111214;color:#fff}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+  section{position:relative;scroll-margin-top:84px}
+  h2{font-size:11.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--sub);margin-bottom:34px;display:flex;align-items:center;gap:14px}
+  h2::after{content:"";height:1px;flex:1;background:var(--line-2);transform:scaleX(0);transform-origin:left;transition:transform 1s var(--ease) .15s}
+  .in h2::after{transform:scaleX(1)}
+  .lead{color:var(--sub);max-width:660px;margin-bottom:34px;font-size:15.5px}
+  :focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
+
+  #progress{position:fixed;top:0;left:0;height:2px;width:100%;z-index:70;background:var(--ink);transform:scaleX(0);transform-origin:0 50%;will-change:transform}
+
+  header{position:sticky;top:0;z-index:60;background:rgba(236,238,240,.74);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);border-bottom:1px solid transparent;transition:border-color .3s ease,box-shadow .3s ease}
+  header.scrolled{border-bottom-color:var(--line);box-shadow:0 1px 24px rgba(17,18,20,.05)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:66px;gap:16px;transition:height .3s var(--ease)}
+  header.scrolled .nav{height:58px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14.5px;letter-spacing:-.01em;white-space:nowrap}
+  .mark{width:26px;height:26px;border-radius:7px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:10.5px;font-weight:700;transition:transform .5s var(--ease),border-radius .5s var(--ease)}
+  .brand:hover .mark{transform:rotate(-8deg) scale(1.06);border-radius:9px}
+  .brand span{color:var(--sub);font-weight:400}
+  nav{display:flex;gap:2px}
+  nav a{position:relative;color:var(--sub);font-size:13.5px;padding:6px 11px;border-radius:7px;transition:color .2s ease}
+  nav a::after{content:"";position:absolute;left:11px;right:11px;bottom:3px;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+  nav a:hover{color:var(--ink)}
+  nav a:hover::after,nav a.active::after{transform:scaleX(1)}
+  nav a.active{color:var(--ink)}
+  .nav-right{display:flex;align-items:center;gap:10px}
+  .nav-cta{font-size:13px;font-weight:500;padding:8px 15px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:#fff;transition:background .25s ease,transform .25s var(--ease);white-space:nowrap;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+  .nav-cta:hover{background:#000;transform:translateY(-1px)}
+  .menu-btn{display:none;width:38px;height:34px;border:1px solid var(--line-2);background:var(--card);border-radius:8px;cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:4px}
+  .menu-btn span{display:block;width:15px;height:1.5px;background:var(--ink);transition:transform .3s var(--ease),opacity .25s ease}
+  .menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(2.75px) rotate(45deg)}
+  .menu-btn[aria-expanded="true"] span:nth-child(2){transform:translateY(-2.75px) rotate(-45deg)}
+  .mobile-panel{display:none;border-top:1px solid var(--line);background:var(--card);padding:14px 0 20px}
+  .mobile-panel.open{display:block;animation:panelIn .32s var(--ease)}
+  @keyframes panelIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+  .mobile-panel a{display:block;padding:11px 0;font-size:15px;color:var(--ink-2);border-bottom:1px solid var(--line)}
+  .mobile-panel a:last-of-type{border-bottom:none}
+  .mobile-panel .btn{margin-top:14px;width:100%;justify-content:center}
+
+  .cta{display:flex;gap:9px;flex-wrap:wrap;margin-top: 24px;}
+  .btn{position:relative;display:inline-flex;align-items:center;gap:8px;padding:11px 19px;border-radius:9px;font-size:13.5px;font-weight:500;border:1px solid var(--line-2);background:var(--card);color:var(--ink);cursor:pointer;font-family:inherit;transition:background .25s ease,color .25s ease,border-color .25s ease,transform .3s var(--ease),box-shadow .3s ease;will-change:transform}
+  .btn:hover{transform:translateY(-2px);border-color:var(--ink-2);box-shadow:0 8px 22px -12px rgba(17,18,20,.5)}
+  .btn:active{transform:translateY(0)}
+  .btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .btn.primary:hover{background:#000;box-shadow:0 10px 26px -12px rgba(17,18,20,.7)}
+  .btn .arw{display:inline-block;transition:transform .35s var(--ease)}
+  .btn:hover .arw{transform:translate(2px,-2px)}
+  .btn[disabled]{opacity:.6;pointer-events:none}
+
+  .hero{padding:72px 0 0}
+  .hero::before{content:"";position:absolute;inset:-66px -100vw 0;background-image:radial-gradient(rgba(17,18,20,.055) 1px,transparent 1px);background-size:24px 24px;-webkit-mask-image:radial-gradient(ellipse 70% 60% at 32% 20%,#000 0%,transparent 78%);mask-image:radial-gradient(ellipse 70% 60% at 32% 20%,#000 0%,transparent 78%);pointer-events:none;z-index:0}
+  .hero > .wrap{position:relative;z-index:1}
+
+  .hero-grid{display:grid;grid-template-columns:1fr 300px;gap:48px;align-items:center}
+
+  .pill{display:inline-flex;align-items:center;gap:9px;font-size:12.5px;color:var(--ink-2);background:var(--card);border:1px solid var(--line);border-radius:100px;padding:6px 14px 6px 11px;margin-bottom:24px}
+  .pill .dot{position:relative;width:6px;height:6px;border-radius:50%;background:#1f9d55;flex:0 0 auto}
+  .pill .dot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid #1f9d55;animation:pulse 2.4s ease-out infinite}
+  @keyframes pulse{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.9);opacity:0}}
+
+  h1{font-size:clamp(34px,5.6vw,52px);font-weight:640;letter-spacing:-.036em;line-height:1.04;margin-bottom:22px}
+  .line{display:block;overflow:hidden;padding-bottom:.08em}
+  .line > span{display:block;transform:translateY(115%);animation:rise 1s var(--ease) forwards}
+  .line:nth-child(1) > span{animation-delay:.05s}
+  .line:nth-child(2) > span{animation-delay:.14s}
+  .line:nth-child(3) > span{animation-delay:.23s}
+  @keyframes rise{to{transform:translateY(0)}}
+
+  .hero .role{font-size:clamp(15px,1.85vw,16.5px);color:var(--sub);max-width:560px;margin-bottom:26px;line-height:1.66}
+  .hero .role b{color:var(--ink-2);font-weight:500}
+  .meta-row{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--sub);margin-bottom:30px;padding-top:4px}
+  .meta-row span{display:inline-flex;align-items:center;gap:7px}
+  .meta-row span::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--line-2)}
+  .meta-row span:first-child::before{display:none}
+  .meta-row b{color:var(--ink-2);font-weight:500}
+
+  .photo-col{display:flex;justify-content:center;perspective:900px}
+  .photo-frame{position:relative;width:196px;height:196px;border-radius:50%;transition:transform .4s var(--ease);transform-style:preserve-3d}
+  .photo-frame::before{content:"";position:absolute;inset:-9px;border-radius:50%;border:1px solid var(--line-2);animation:spin 22s linear infinite;border-top-color:transparent;border-right-color:transparent}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .photo{width:196px;height:196px;border-radius:50%;object-fit:cover;object-position:center 20%;border:1px solid var(--line);background:var(--card);box-shadow:0 18px 44px -22px rgba(17,18,20,.45);display:block}
+  .photo-fallback{width:196px;height:196px;border-radius:50%;display:none;align-items:center;justify-content:center;background:var(--bg-2);color:var(--sub);font-size:46px;font-weight:600;letter-spacing:.02em;border:1px solid var(--line)}
+
+  .marquee{margin-top:52px;padding:15px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+  .track{display:flex;width:max-content;animation:slide 38s linear infinite}
+  .marquee:hover .track{animation-play-state:paused}
+  @keyframes slide{to{transform:translateX(-50%)}}
+  .track span{font-size:12.5px;color:var(--sub);letter-spacing:.04em;padding:0 20px;white-space:nowrap;display:inline-flex;align-items:center;gap:20px}
+  .track span::after{content:"";width:4px;height:4px;border-radius:50%;background:var(--line-2)}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:40px 0 0}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 20px 18px;transition:transform .4s var(--ease),border-color .3s ease,box-shadow .4s ease}
+  .stat:hover{transform:translateY(-3px);border-color:var(--line-2);box-shadow:0 14px 30px -22px rgba(17,18,20,.55)}
+  .stat b{display:block;font-size:22px;font-weight:650;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.25}
+  .stat span{font-size:12.5px;color:var(--sub);line-height:1.45;display:block;margin-top:4px}
+
+  .rv{opacity:0;transform:translateY(20px);transition:opacity .75s var(--ease),transform .75s var(--ease)}
+  .rv.in{opacity:1;transform:none}
+  .rv-wipe{opacity:0;clip-path:inset(0 100% 0 0);transition:clip-path 1s var(--ease),opacity .5s ease}
+  .rv-wipe.in{opacity:1;clip-path:inset(0 0 0 0)}
+  .rv-slide{opacity:0;transform:translateX(-16px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+  .rv-slide.in{opacity:1;transform:none}
+  .rv[data-d="1"]{transition-delay:.08s}
+  .rv[data-d="2"]{transition-delay:.16s}
+  .rv[data-d="3"]{transition-delay:.24s}
+  .rv[data-d="4"]{transition-delay:.32s}
+
+  .about{padding:86px 0;border-top:1px solid var(--line);margin-top:44px}
+  .mark-line{font-size:15.5px;color:var(--ink);font-weight:500;max-width:680px;border-left:2px solid var(--ink);padding-left:18px;margin-bottom:24px;line-height:1.6}
+  .about p{color:var(--sub);margin-bottom:16px;max-width:680px;font-size:15.5px}
+  .about strong{color:var(--ink);font-weight:600}
+  .about code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;background:var(--bg-2);border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:var(--ink-2)}
+  .now{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;margin-top:26px;padding:14px 18px;background:var(--card);border:1px solid var(--line);border-radius:10px;font-size:13px;color:var(--sub);max-width:680px}
+  .now b{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);font-weight:600}
+
+  .dark{background:var(--dark);color:#f2f3f4;border-radius:18px;padding:52px 44px;box-shadow:0 30px 70px -50px rgba(17,18,20,.9);position:relative;overflow:hidden}
+  .dark::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px);background-size:22px 22px;-webkit-mask-image:radial-gradient(ellipse 60% 70% at 82% 0%,#000,transparent 75%);mask-image:radial-gradient(ellipse 60% 70% at 82% 0%,#000,transparent 75%);pointer-events:none}
+  .dark > *{position:relative}
+  .dark h2{color:#8f959b}
+  .dark h2::after{background:rgba(255,255,255,.14)}
+  .hl{padding:30px 0;border-top:1px solid var(--dark-line);display:grid;grid-template-columns:48px 1fr;gap:24px}
+  .hl:first-of-type{border-top:none;padding-top:0}
+  .hl:last-child{padding-bottom:0}
+  .hl .idx{font-size:11.5px;color:#767c82;font-variant-numeric:tabular-nums;letter-spacing:.08em;padding-top:4px}
+  .hl h3{font-size:18px;font-weight:600;margin-bottom:10px;letter-spacing:-.015em;color:#fff}
+  .hl p{font-size:14.5px;color:var(--dark-sub);margin-bottom:16px;max-width:640px;line-height:1.6}
+  .hl .result{font-size:12.5px;font-weight:500;color:#f2f3f4;display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:100px;padding:6px 14px;font-variant-numeric:tabular-nums;margin-right:8px}
+  .dark .btn{background:transparent;border-color:rgba(255,255,255,.22);color:#f2f3f4;font-size:12.5px;padding:8px 14px;margin-top:14px}
+  .dark .btn:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.45);box-shadow:none}
+
+  .xp{position:relative;padding-left:26px;border-left:1px solid var(--line-2);margin-left:5px}
+  .job{position:relative;padding-bottom:42px}
+  .job:last-child{padding-bottom:0}
+  .job::before{content:"";position:absolute;left:-33px;top:8px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:2px solid var(--line-2);transition:border-color .3s ease,transform .3s var(--ease),background .3s ease}
+  .job:hover::before{border-color:var(--ink);background:var(--ink);transform:scale(1.15)}
+  .job h3{font-size:17px;font-weight:600;letter-spacing:-.015em}
+  .job .meta{font-size:13.5px;color:var(--sub);margin:4px 0 14px;font-variant-numeric:tabular-nums}
+  .job ul{list-style:none}
+  .job li{color:var(--sub);font-size:14.5px;padding-left:17px;position:relative;margin-bottom:8px}
+  .job li::before{content:"—";position:absolute;left:0;color:var(--line-2)}
+  .job li b{color:var(--ink);font-weight:600}
+  .stack{margin-top:15px;display:flex;flex-wrap:wrap;gap:6px}
+
+  .tag{font-size:11.5px;color:var(--sub);border:1px solid var(--line);border-radius:6px;padding:3px 9px;background:var(--card);transition:color .2s ease,border-color .2s ease,transform .25s var(--ease)}
+  .tag:hover{color:var(--ink);border-color:var(--line-2);transform:translateY(-1px)}
+  .chip{background:var(--bg-2);border:1px solid var(--line);color:var(--ink);font-size:12px;font-weight:500;border-radius:100px;padding:4px 11px;font-variant-numeric:tabular-nums}
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .card{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px;display:flex;flex-direction:column;transition:border-color .3s ease,transform .45s var(--ease),box-shadow .45s ease,background .3s ease}
+  .card:hover{border-color:var(--ink-2);transform:translateY(-4px);box-shadow:0 24px 48px -24px rgba(17,18,20,.15);background:#fafafa}
+  .card .kind{font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--sub);margin-bottom:9px}
+  .card .when{font-size:12px;color:var(--sub);margin-bottom:8px;font-variant-numeric:tabular-nums}
+  .card h3{font-size:16.5px;font-weight:600;margin-bottom:8px;letter-spacing:-.015em;line-height:1.35}
+  .card p{font-size:14px;color:var(--sub);position:relative}
+  .card .metrics{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px;position:relative}
+  .card .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px;position:relative}
+  .card .foot{margin-top:auto;padding-top:18px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;position:relative}
+  .card .link{font-size:13px;font-weight:500;display:inline-flex;align-items:center;gap:7px;background:none;border:none;padding:0;font-family:inherit;cursor:pointer;color:var(--ink)}
+  .card .link .arw{transition:transform .35s var(--ease)}
+  .card .link:hover .arw{transform:translate(3px,-3px)}
+
+  .skills{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .skill{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;transition:border-color .3s ease,transform .45s var(--ease),box-shadow .45s ease}
+  .skill:hover{border-color:var(--line-2);transform:translateY(-2px);box-shadow:0 16px 36px -30px rgba(17,18,20,.7)}
+  .skill h3{font-size:14.5px;font-weight:600;margin-bottom:6px;letter-spacing:-.01em}
+  .skill .desc{font-size:12.8px;color:var(--sub);margin-bottom:14px;line-height:1.55}
+  .skill .tags{display:flex;flex-wrap:wrap;gap:6px}
+
+  .twocol{display:grid;grid-template-columns:1.1fr .9fr;gap:52px}
+  .edu{margin-bottom:24px}
+  .edu:last-child{margin-bottom:0}
+  .edu h3{font-size:15.5px;font-weight:600;letter-spacing:-.015em;line-height:1.4}
+  .edu .meta{font-size:13.3px;color:var(--sub);margin-top:3px;font-variant-numeric:tabular-nums}
+  .cert{list-style:none}
+  .cert li{color:var(--sub);font-size:14px;margin-bottom:15px;padding-left:17px;position:relative;line-height:1.5}
+  .cert li:last-child{margin-bottom:0}
+  .cert li::before{content:"—";position:absolute;left:0;color:var(--line-2)}
+  .cert .cert-note{display:block;font-size:12.3px;color:var(--sub);margin-top:2px}
+  .langs{margin-top:26px;font-size:13.3px;color:var(--sub);line-height:1.65;border-top:1px solid var(--line);padding-top:18px}
+
+  .contact-block{background:var(--dark);color:#f2f3f4;border-radius:18px;padding:56px 44px;position:relative;overflow:hidden;box-shadow:0 30px 70px -50px rgba(17,18,20,.9)}
+  .contact-block::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px);background-size:22px 22px;-webkit-mask-image:radial-gradient(ellipse 70% 90% at 15% 100%,#000,transparent 72%);mask-image:radial-gradient(ellipse 70% 90% at 15% 100%,#000,transparent 72%);pointer-events:none}
+  .contact-block > *{position:relative}
+  .contact-block h2{color:#8f959b}
+  .contact-block h2::after{background:rgba(255,255,255,.14)}
+  .contact-block .big{font-size:clamp(23px,3.4vw,32px);font-weight:600;letter-spacing:-.03em;line-height:1.22;margin-bottom:14px;max-width:560px}
+  .contact-block p{color:var(--dark-sub);font-size:14.5px;max-width:480px;margin-bottom:28px}
+  .contact-block .btn{background:transparent;border-color:rgba(255,255,255,.22);color:#f2f3f4}
+  .contact-block .btn:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.45);box-shadow:none}
+  .contact-block .btn.primary{background:#fff;color:var(--ink);border-color:#fff}
+  .contact-block .btn.primary:hover{background:#e9eaeb}
+
+  footer{padding:34px 0 44px;font-size:12.5px;color:var(--sub)}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  footer a{position:relative;transition:color .2s ease}
+  footer a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}
+  footer a:hover{color:var(--ink)}
+  footer a:hover::after{transform:scaleX(1);transform-origin:left}
+
+  dialog.modal{border:none;padding:0;background:transparent;max-width:720px;width:calc(100% - 32px);color:var(--ink)}
+  dialog.modal::backdrop{background:rgba(17,18,20,.42);backdrop-filter:blur(3px)}
+  dialog.modal[open]{animation:modalIn .4s var(--ease)}
+  @keyframes modalIn{from{opacity:0;transform:translateY(14px) scale(.99)}to{opacity:1;transform:none}}
+  .modal-inner{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:34px 34px 30px;max-height:86vh;overflow-y:auto;box-shadow:0 40px 90px -40px rgba(17,18,20,.6)}
+  .modal-close{position:absolute;top:14px;right:14px;width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--card);cursor:pointer;display:grid;place-items:center;font-size:15px;color:var(--sub);line-height:1;transition:color .2s,border-color .2s}
+  .modal-close:hover{color:var(--ink);border-color:var(--line-2)}
+  .modal .kind{font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--sub);margin-bottom:10px}
+  .modal h3{font-size:22px;font-weight:640;letter-spacing:-.025em;margin-bottom:8px;padding-right:30px;line-height:1.25}
+  .modal .sub{font-size:13px;color:var(--sub);margin-bottom:20px}
+  .modal h4{font-size:11px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--sub);margin:22px 0 8px}
+  .modal p{font-size:14.5px;color:var(--sub);margin-bottom:10px}
+  .modal p b{color:var(--ink);font-weight:600}
+  .modal ul{list-style:none;margin-bottom:6px}
+  .modal li{font-size:14.5px;color:var(--sub);padding-left:16px;position:relative;margin-bottom:7px}
+  .modal li::before{content:"—";position:absolute;left:0;color:var(--line-2)}
+  .modal .metrics{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+
+  @media(max-width:880px){
+    .hero-grid{grid-template-columns:1fr;gap:34px}
+    .photo-col{order:-1;justify-content:flex-start}
+    .photo,.photo-frame,.photo-fallback{width:150px;height:150px}
+    .photo-fallback{font-size:38px}
+    .stats{grid-template-columns:1fr 1fr}
+    .grid,.skills,.twocol{grid-template-columns:1fr;gap:14px}
+    .twocol{gap:34px}
+    nav{display:none}
+    .brand span{display:none}
+    .menu-btn{display:flex}
+    .nav-cta{display:none}
+    .dark,.contact-block{padding:38px 26px;border-radius:14px}
+    .hl{grid-template-columns:1fr;gap:6px}
+    .hl .idx{padding-top:0}
+    .modal-inner{padding:26px 22px 24px}
+  }
+  @media(max-width:480px){
+    .wrap{padding:0 20px}
+    .hero{padding:48px 0 0}
+    .stats{grid-template-columns:1fr 1fr;gap:10px}
+    .stat{padding:16px}
+    .stat b{font-size:19px}
+    .cta .btn{width:100%;justify-content:center}
+  }
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+    .rv,.rv-wipe,.rv-slide{opacity:1;transform:none;clip-path:none}
+    .line > span{transform:none}
+    h2::after{transform:scaleX(1)}
+  }
+</style>
+</head>
+<body>
+
+<div id="progress" aria-hidden="true"></div>
+
+<header id="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Tabish Sayyed — top of page">
+      <span class="mark" aria-hidden="true">TS</span>
+      Tabish Sayyed <span>/ Platform Engineer</span>
+    </a>
+    <nav aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#highlights">Work</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+    </nav>
+    <div class="nav-right">
+      <button class="nav-cta" type="button" data-resume>Résumé <span aria-hidden="true">↓</span></button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobilePanel" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-panel" id="mobilePanel">
+    <div class="wrap">
+      <a href="#about">About</a>
+      <a href="#highlights">Work</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="https://www.linkedin.com/in/tabish-9a033b200/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <button class="btn primary" type="button" data-resume>Download résumé (PDF) ↓</button>
+    </div>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-grid">
+
+      <!-- LEFT COLUMN: Text -->
+      <div class="hero-text">
+        <div class="pill"><span class="dot" aria-hidden="true"></span>Open to Platform Engineering roles · remote, hybrid, or relocation</div>
+        <h1>
+          <span class="line"><span>Platform infrastructure</span></span>
+          <span class="line"><span>that holds up</span></span>
+          <span class="line"><span>under pressure.</span></span>
+        </h1>
+        <p class="role">Platform Engineer building internal developer platforms and fixing core engines. <b>Rust, Python, Kubernetes, AWS</b> — focused on distributed systems, cloud cost, and deep-level debugging. I merge code into the Delta Lake kernel and build GPU chargeback systems.</p>
+
+        <div class="meta-row">
+          <span><b>Available immediately</b></span>
+          <span>Ingolstadt, Germany · <b>CET</b></span>
+          <span>2–6h overlap with <b>US East</b></span>
+          <span><b>English C1</b> · German B1</span>
+        </div>
+
+        <div class="cta">
+          <button class="btn primary" type="button" data-resume>Download résumé <span aria-hidden="true">↓</span></button>
+          <a class="btn" href="https://www.linkedin.com/in/tabish-9a033b200/" target="_blank" rel="noopener">LinkedIn <span class="arw" aria-hidden="true">↗</span></a>
+          <a class="btn" href="https://github.com/Tabish0007" target="_blank" rel="noopener">GitHub <span class="arw" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: Photo -->
+      <div class="photo-col">
+        <div class="photo-frame" id="tilt">
+          <img class="photo" src="profile.jpg" alt="Portrait of Tabish Sayyed" width="196" height="196"
+               onerror="this.style.display='none';document.getElementById('photoFallback').style.display='flex'">
+          <div class="photo-fallback" id="photoFallback" aria-hidden="true">TS</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="track">
+        <span>Kubernetes</span><span>Rust</span><span>Go</span><span>Python</span><span>Kueue</span><span>Delta Lake</span><span>AWS</span><span>Airflow</span><span>Distributed Systems</span>
+        <span>Kubernetes</span><span>Rust</span><span>Go</span><span>Python</span><span>Kueue</span><span>Delta Lake</span><span>AWS</span><span>Airflow</span><span>Distributed Systems</span>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat rv" data-d="1"><b data-count="3.5" data-decimals="1" data-suffix="+ yrs">3.5+ yrs</b><span>Platform, Data and Infrastructure engineering</span></div>
+      <div class="stat rv" data-d="2"><b data-count="58" data-prefix="−" data-suffix="%">−58%</b><span>AWS cost: €3,000 → €1,270 / month</span></div>
+      <div class="stat rv" data-d="3"><b>Merged</b><span>Rust fix in the Delta Lake kernel</span></div>
+      <div class="stat rv" data-d="4"><b>Built</b><span>Multi-tenant GPU platform with chargeback</span></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about rv" id="about">
+    <h2>About</h2>
+    <p class="mark-line">I work on the part of AI that decides whether a model survives production: the data and the platform underneath it. I don't just use data tools; I fix the engines they run on.</p>
+    <p>I work down the stack rather than across it. Real-time <strong>C++ and Python</strong> inference on Linux edge nodes, orchestrated with K3s and served over REST. Training platforms in <strong>PyTorch</strong> and <strong>MLflow</strong>, with a model registry, versioning and drift monitoring wired in from day one. Python and SQL data platforms on <strong>Airflow</strong>, <strong>Spark</strong> and <strong>Redshift</strong>, where the quality gates decide what is even allowed to reach a model. And now the engines themselves — a Rust fix in the <code>delta-io/delta-rs</code> kernel, and a Kubernetes control plane that meters GPUs per team.</p>
+    <p>That range is deliberate. I can profile a 45 FPS inference loop, work out which tenant burned the GPU-hours, and read a <code>_delta_log</code> to find why a table broke — and I know which of the three is actually causing the incident.</p>
+    <p>At <strong>BSH Hausgeräte (Bosch Group)</strong> I built a Python Data Quality Notification System that monitors 40+ Airflow DAGs and 30+ SAP Datasphere task chains. It cut pipeline retry rates by 66% and reached 91–94% anomaly-detection accuracy. I also optimized Airflow, SQL and Redshift ETL/ELT workflows and quality checks, bringing cloud computing costs from €3,000 down to €1,270 per month.</p>
+    <p>Currently, I am focused on core engineering. I recently merged a Rust fix into the <code>delta-io/delta-rs</code> kernel and built <code>Infer-broker</code>, a multi-tenant Kubernetes platform with per-team chargeback for GPU inference.</p>
+    <div class="now"><b>Currently</b> Available immediately · building core platform infrastructure · open to Platform Engineering roles.</div>
+  </section>
+
+  <!-- HIGHLIGHTS -->
+  <section class="rv-wipe" id="highlights" style="padding:0 0 86px">
+    <div class="dark">
+      <h2>Engineering highlights</h2>
+
+      <article class="hl">
+        <div class="idx">01</div>
+        <div>
+          <h3>Delta Lake Kernel Engineering</h3>
+          <p>Found and fixed a silent protocol mutation bug in the <code>delta-io/delta-rs</code> Rust kernel. The bug was corrupting table protocols and breaking AWS Athena readers. I submitted the core fix, authored the regression test, and got it merged into main.</p>
+          <span class="result">Rust</span><span class="result">Merged</span>
+          <div><a class="btn" href="https://github.com/delta-io/delta-rs/pull/5023" target="_blank" rel="noopener">View Pull Request <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </article>
+
+      <article class="hl">
+        <div class="idx">02</div>
+        <div>
+          <h3>Infer-broker: Multi-tenant GPU Inference</h3>
+          <p>Built a self-service platform on Kubernetes to solve the "teams hoarding GPUs" problem. Implemented Kueue ClusterQueue admission for shared quotas, an OpenAI-compatible serving layer with scale-to-zero, and a chargeback engine that bills in EUR based on GPU-hours.</p>
+          <span class="result">Kubernetes</span><span class="result">Go / Python</span><span class="result">Kueue</span>
+          <div><a class="btn" href="https://github.com/Tabish0007/Infer-broker" target="_blank" rel="noopener">View Repository <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </article>
+
+      <article class="hl">
+        <div class="idx">03</div>
+        <div>
+          <h3>delta-doctor: CLI Diagnostics</h3>
+          <p>Built a CLI tool for diagnosing Delta Lake protocol health. It reads the <code>_delta_log</code>, checks writer features and checkpoint integrity, and safely repairs broken tables before they crash production pipelines.</p>
+          <span class="result">Python</span><span class="result">CLI</span>
+          <div><a class="btn" href="https://github.com/Tabish0007/delta-doctor" target="_blank" rel="noopener">View Repository <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="rv-slide" id="work" style="padding:0 0 86px">
+    <h2>Experience</h2>
+    <div class="xp">
+
+      <article class="job">
+        <h3>Data &amp; Business Intelligence Engineer</h3>
+        <div class="meta">BSH Hausgeräte GmbH (Bosch Group) · Munich, Germany · Mar 2025 – Sep 2026</div>
+        <ul>
+          <li>Built a Python Data Quality Notification System (DQNS) monitoring 40+ Airflow DAGs and 30+ SAP Datasphere task chains; reduced pipeline retry rates by <b>66%</b> and achieved <b>91–94%</b> anomaly-detection accuracy.</li>
+          <li>Optimized Airflow, SQL and AWS Redshift ETL/ELT workflows and quality checks, cutting cloud costs from <b>€3,000 to €1,270/month (~58%)</b>.</li>
+          <li>Delivered BI dashboards on Redshift for enterprise stakeholders.</li>
+        </ul>
+        <div class="stack"><span class="tag">Airflow</span><span class="tag">Python</span><span class="tag">Redshift</span><span class="tag">SQL</span><span class="tag">SAP Datasphere</span><span class="tag">AWS</span></div>
+      </article>
+
+      <article class="job">
+        <h3>Machine Learning Engineer</h3>
+        <div class="meta">Ignitus · Pittsburgh, PA, USA (Remote) · Aug 2023 – Jul 2024</div>
+        <ul>
+          <li>Built autoencoder-based workflows for reconstruction, denoising, super-resolution and unsupervised feature extraction — <b>12 model variants across 3 image domains</b> — cutting manual labelling demand by <b>~40%</b>.</li>
+          <li>Owned the serving path: <b>9 FastAPI services on Kubernetes</b> at <b>~120 ms p95</b>, sitting behind MLflow experiment tracking, a model registry and versioning at 60+ runs/week.</li>
+          <li>Instrumented monitoring for <b>model drift, data drift and latency</b>, catching <b>3 model degradations</b> before they reached users.</li>
+          <li>Automated repeatable training pipelines for NLP recommendation models on <b>GCP</b> — retraining from <b>5 days to 14 hours</b> — designed the supporting ETL, and contributed to CI/CD and <b>Kafka</b> cluster improvements.</li>
+        </ul>
+        <div class="stack"><span class="tag">PyTorch</span><span class="tag">FastAPI</span><span class="tag">Kubernetes</span><span class="tag">MLflow</span><span class="tag">GCP</span><span class="tag">Kafka</span></div>
+      </article>
+
+      <article class="job">
+        <h3>Machine Learning Engineer</h3>
+        <div class="meta">Grip Mechatronics Pvt. Ltd. · Pune, India · Jun 2022 – Jun 2023 · held alongside a distance-learning B.Eng.</div>
+        <ul>
+          <li>Wrote the inspection algorithms in <b>C++ and Python</b> — edge and contour detection, defect segmentation, sub-pixel alignment — reaching <b>96.4% precision at 45 FPS</b> on 12 MP line-scan cameras across 6 production lines, replacing <b>~85%</b> of manual visual inspection.</li>
+          <li>Cut false rejects from <b>7.2% to 1.8%</b> through camera calibration and hard-negative mining over <b>25k</b> labelled defect crops, dropping scrap on two high-volume lines by roughly a third.</li>
+          <li>Moved the models from prototype to <b>production Linux edge</b>: <b>11 inference services on K3s across 4 edge nodes</b>, real-time REST inference at <b>&lt;120 ms</b> round-trip, MLflow versioning, and monitoring for prediction quality, data drift and latency.</li>
+          <li>Led the prototype-to-production handover alongside electronics, mechanical and reliability engineers, with the models feeding inspection, quality control and predictive-maintenance decisions on the line.</li>
+        </ul>
+        <div class="stack"><span class="tag">C++</span><span class="tag">Python</span><span class="tag">OpenCV</span><span class="tag">K3s</span><span class="tag">MLflow</span><span class="tag">Linux</span></div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="rv" id="projects" style="padding:0 0 86px">
+    <h2>Selected projects</h2>
+    <div class="grid">
+
+      <article class="card">
+        <div class="kind">Platform Architecture</div>
+        <div class="when">2026</div>
+        <h3>Infer-broker</h3>
+        <p>Multi-tenant GPU inference on Kubernetes with Kueue admission and per-team chargeback. Solves the "teams hoarding GPUs" problem. Built with Python, Go, and K8s.</p>
+        <div class="metrics"><span class="chip">Kubernetes</span><span class="chip">Kueue</span><span class="chip">Chargeback</span></div>
+        <div class="tags"><span class="tag">Go</span><span class="tag">Python</span><span class="tag">K8s</span></div>
+        <div class="foot"><a class="link" href="https://github.com/Tabish0007/Infer-broker" target="_blank" rel="noopener">View Repo <span class="arw" aria-hidden="true">↗</span></a></div>
+      </article>
+
+      <article class="card">
+        <div class="kind">Open Source</div>
+        <div class="when">Merged</div>
+        <h3>Delta Lake Kernel</h3>
+        <p>Found and fixed a silent protocol mutation bug in the <code>delta-io/delta-rs</code> kernel. The bug was corrupting protocols and breaking AWS Athena readers.</p>
+        <div class="metrics"><span class="chip">Rust</span><span class="chip">Merged</span></div>
+        <div class="tags"><span class="tag">Rust</span><span class="tag">Delta Lake</span></div>
+        <div class="foot"><a class="link" href="https://github.com/delta-io/delta-rs/pull/5023" target="_blank" rel="noopener">View PR <span class="arw" aria-hidden="true">↗</span></a></div>
+      </article>
+
+      <article class="card">
+        <div class="kind">Platform Tooling</div>
+        <div class="when">2026</div>
+        <h3>delta-doctor</h3>
+        <p>CLI tool for diagnosing Delta Lake protocol health. Built to catch the exact bug I fixed in the kernel.</p>
+        <div class="metrics"><span class="chip">Python</span><span class="chip">CLI</span></div>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Delta Lake</span></div>
+        <div class="foot"><a class="link" href="https://github.com/Tabish0007/delta-doctor" target="_blank" rel="noopener">View Repo <span class="arw" aria-hidden="true">↗</span></a></div>
+      </article>
+
+      <article class="card">
+        <div class="kind">Commercially licensed</div>
+        <div class="when">Feb 2025 – Dec 2025</div>
+        <h3>ML Lakehouse Platform</h3>
+        <p>Medallion lakehouse on S3, Delta Lake and Spark with schema validation and automated quality gates that quarantine bad records before they reach training. MVP sold via Contra in Jan 2026.</p>
+        <div class="metrics"><span class="chip">$13,000 sale</span><span class="chip">1 week → 27 hours</span></div>
+        <div class="tags"><span class="tag">S3</span><span class="tag">Delta Lake</span><span class="tag">Spark</span><span class="tag">Jinja</span></div>
+        <div class="foot"><button class="link" type="button" data-dialog="dlg-lakehouse">Case study <span class="arw" aria-hidden="true">↗</span></button></div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="rv" id="skills" style="padding:0 0 86px">
+    <h2>Technical skills</h2>
+    <div class="skills">
+      <div class="skill">
+        <h3>AWS &amp; Cloud</h3>
+        <div class="desc">The production stack I've operated in enterprise environments.</div>
+        <div class="tags"><span class="tag">S3</span><span class="tag">Redshift</span><span class="tag">ECS Fargate</span><span class="tag">Lambda</span><span class="tag">Glue</span><span class="tag">GCP</span><span class="tag">Kubernetes</span><span class="tag">K3s</span><span class="tag">Docker</span><span class="tag">Linux</span><span class="tag">Git / GitHub</span><span class="tag">CI/CD</span></div>
+      </div>
+      <div class="skill">
+        <h3>Data Engineering</h3>
+        <div class="desc">Batch and streaming pipelines, warehouse modeling, and the quality layer that keeps them trustworthy.</div>
+        <div class="tags"><span class="tag">Spark</span><span class="tag">PySpark</span><span class="tag">Airflow</span><span class="tag">Kafka</span><span class="tag">dbt</span><span class="tag">Delta Lake</span><span class="tag">Jinja</span><span class="tag">ETL / ELT</span><span class="tag">Data Quality</span><span class="tag">Data Modeling</span></div>
+      </div>
+      <div class="skill">
+        <h3>Machine Learning</h3>
+        <div class="desc">From classical pipelines to transformer fine-tuning — training, optimizing and evaluating models for real applications.</div>
+        <div class="tags"><span class="tag">PyTorch</span><span class="tag">TensorFlow</span><span class="tag">MLflow</span><span class="tag">FastAPI</span><span class="tag">Autoencoders</span><span class="tag">Computer Vision</span><span class="tag">NLP</span></div>
+      </div>
+      <div class="skill">
+        <h3>Languages &amp; Databases</h3>
+        <div class="desc">The day-to-day tooling underneath every pipeline.</div>
+        <div class="tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Java</span><span class="tag">C++</span><span class="tag">PostgreSQL</span><span class="tag">MySQL</span><span class="tag">Snowflake</span><span class="tag">BigQuery</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section class="rv" id="education" style="padding:0 0 86px">
+    <h2>Education &amp; certifications</h2>
+    <div class="twocol">
+      <div>
+        <div class="edu">
+          <h3>M.Eng. Artificial Intelligence &amp; Autonomous Systems</h3>
+          <div class="meta">Technische Hochschule Ingolstadt · 2024 – 2026</div>
+        </div>
+        <div class="edu">
+          <h3>B.Eng. Artificial Intelligence &amp; Data Science</h3>
+          <div class="meta">Rizvi College of Engineering, University of Mumbai · 2021–2024 · 8.21/10</div>
+        </div>
+        <div class="edu">
+          <h3>Diploma in Computer Engineering</h3>
+          <div class="meta">MSBTE · 2018–2021 · 91.49%</div>
+        </div>
+        <div class="langs">Languages: English C1 · German B1 (working toward B2) · Hindi/Urdu C2</div>
+      </div>
+      <ul class="cert">
+        <li>IBM Certified Hybrid Cloud Architect<span class="cert-note">IBM</span></li>
+        <li>HackerRank Certified Software Engineer<span class="cert-note">HackerRank</span></li>
+        <li>Lean Six Sigma Black Belt (ICBB)<span class="cert-note">Alison</span></li>
+        <li>Machine Learning Foundations<span class="cert-note">Halgorithm</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="rv-wipe" id="contact" style="padding:0 0 86px">
+    <div class="contact-block">
+      <h2>Contact</h2>
+      <div class="big">Open to Platform Engineering roles — remote, hybrid, or relocation anywhere.</div>
+      <p>Email is the fastest way to reach me — I reply within a day.</p>
+      <div class="cta">
+        <a class="btn primary" href="mailto:tabishsayyed.302@gmail.com">tabishsayyed.302@gmail.com</a>
+        <button class="btn" type="button" data-resume>Résumé (PDF) <span aria-hidden="true">↓</span></button>
+        <a class="btn" href="https://www.linkedin.com/in/tabish-9a033b200/" target="_blank" rel="noopener">LinkedIn <span class="arw" aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://github.com/Tabish0007" target="_blank" rel="noopener">GitHub <span class="arw" aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Tabish Sayyed · Ingolstadt, Germany</span>
+    <span><a href="mailto:tabishsayyed.302@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/tabish-9a033b200/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/Tabish0007" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<!-- ============ CASE STUDY: LAKEHOUSE ============ -->
+<dialog class="modal" id="dlg-lakehouse" aria-labelledby="lake-title">
+  <div class="modal-inner">
+    <button class="modal-close" type="button" data-close aria-label="Close">✕</button>
+    <div class="kind">Commercially licensed · Feb – Dec 2025</div>
+    <h3 id="lake-title">ML Lakehouse Platform</h3>
+    <div class="sub">S3, Delta Lake, Spark, Jinja, Hugging Face · MVP sold via Contra, Jan 2026</div>
+
+    <h4>The problem</h4>
+    <p>Teams fine-tuning models were assembling training data by hand: a week of notebook plumbing per experiment, with no record of which raw records produced which dataset. Bad records reached training silently, and reproducing a run meant re-deriving the whole chain.</p>
+
+    <h4>What I built</h4>
+    <p>A medallion lakehouse on S3 and Delta Lake, orchestrated with Jinja-templated Spark jobs. Raw data lands in bronze, is validated on the way into silver, and is only promoted to gold once quality checks pass. Records that fail validation are quarantined rather than dropped — visible, reviewable, and never eligible for training.</p>
+
+    <h4>Result</h4>
+    <p>Training-data preparation went from <b>one week to 27 hours</b>, and the MVP was <b>sold for $13,000</b> through Contra in January 2026.</p>
+
+    <div class="metrics"><span class="chip">1 week → 27 hours</span><span class="chip">$13,000 sale</span><span class="chip">Full version lineage</span></div>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  'use strict';
+
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function (s, c) { return (c || document).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+
+  /* year */
+  var yearEl = $('#year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  /* scroll progress + header */
+  var progress = $('#progress'), header = $('#site-header'), ticking = false;
+  function frame() {
+    var d = document.documentElement, max = d.scrollHeight - d.clientHeight;
+    if (progress) progress.style.transform = 'scaleX(' + (max > 0 ? d.scrollTop / max : 0) + ')';
+    if (header) header.classList.toggle('scrolled', d.scrollTop > 8);
+    ticking = false;
+  }
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  frame();
+
+  /* reveals */
+  var reveals = $$('.rv, .rv-wipe, .rv-slide');
+  if (!('IntersectionObserver' in window) || reduce) {
+    reveals.forEach(function (el) { el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.08 });
+    reveals.forEach(function (el) { io.observe(el); });
+  }
+
+  /* counters */
+  var counters = $$('[data-count]');
+  function countUp(el) {
+    var target = parseFloat(el.getAttribute('data-count'));
+    var pre = el.getAttribute('data-prefix') || '';
+    var suf = el.getAttribute('data-suffix') || '';
+    var dec = parseInt(el.getAttribute('data-decimals') || '0', 10);
+    var start = null, dur = 1300;
+    function fmt(n) { return dec > 0 ? n.toFixed(dec) : String(Math.round(n)); }
+    function step(ts) {
+      if (start === null) start = ts;
+      var t = Math.min((ts - start) / dur, 1);
+      var e = 1 - Math.pow(1 - t, 4);
+      el.textContent = pre + fmt(target * e) + suf;
+      if (t < 1) requestAnimationFrame(step);
+      else el.textContent = pre + fmt(target) + suf;
+    }
+    requestAnimationFrame(step);
+  }
+  if (!reduce && 'IntersectionObserver' in window) {
+    var cio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { countUp(e.target); cio.unobserve(e.target); } });
+    }, { threshold: 0.6 });
+    counters.forEach(function (el) { cio.observe(el); });
+  }
+
+  /* active nav */
+  var links = $$('nav a[href^="#"]');
+  function setActive(id) {
+    links.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + id); });
+  }
+  var secs = $$('main section[id]');
+  if ('IntersectionObserver' in window && secs.length) {
+    var nio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) setActive(e.target.id); });
+    }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+    secs.forEach(function (s) { nio.observe(s); });
+  }
+
+  /* photo tilt */
+  var tilt = $('#tilt');
+  if (tilt && !reduce && window.matchMedia('(hover: hover)').matches) {
+    var raf = null;
+    tilt.addEventListener('pointermove', function (e) {
+      if (raf) return;
+      raf = requestAnimationFrame(function () {
+        var r = tilt.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - 0.5;
+        var y = (e.clientY - r.top) / r.height - 0.5;
+        tilt.style.transform = 'rotateX(' + (-y * 9).toFixed(2) + 'deg) rotateY(' + (x * 11).toFixed(2) + 'deg)';
+        raf = null;
+      });
+    });
+    tilt.addEventListener('pointerleave', function () { tilt.style.transform = 'rotateX(0) rotateY(0)'; });
+  }
+
+  /* smooth anchors */
+  $$('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var href = a.getAttribute('href');
+      if (!href || href.length < 2) return;
+      var t = document.getElementById(href.slice(1));
+      if (!t) return;
+      e.preventDefault();
+      closeMenu();
+      var top = t.getBoundingClientRect().top + window.pageYOffset - 74;
+      window.scrollTo({ top: top, behavior: reduce ? 'auto' : 'smooth' });
+    });
+  });
+
+  /* mobile menu */
+  var menuBtn = $('#menuBtn'), panel = $('#mobilePanel');
+  function closeMenu() {
+    if (!panel || !menuBtn) return;
+    panel.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    menuBtn.setAttribute('aria-label', 'Open menu');
+  }
+  if (menuBtn && panel) {
+    menuBtn.addEventListener('click', function () {
+      var open = panel.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    });
+  }
+
+  /* dialogs */
+  $$('[data-dialog]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var dlg = document.getElementById(btn.getAttribute('data-dialog'));
+      if (!dlg) return;
+      closeMenu();
+      if (typeof dlg.showModal === 'function') dlg.showModal();
+      else dlg.setAttribute('open', '');
+    });
+  });
+  $$('dialog.modal').forEach(function (dlg) {
+    $$('[data-close]', dlg).forEach(function (b) {
+      b.addEventListener('click', function () { dlg.close(); });
+    });
+    dlg.addEventListener('click', function (e) {
+      var r = dlg.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close();
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
