@@ -17,8 +17,9 @@
 <meta name="twitter:description" content="Platform infrastructure that holds up under pressure.">
 <meta name="twitter:image" content="https://tabishsayyed.shipstatic.com/og.png">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23111214'/><text x='50' y='69' font-size='46' font-family='Helvetica' font-weight='bold' text-anchor='middle' fill='%23fff'>TS</text></svg>">
-<script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
-<script>mermaid.initialize({ startOnLoad: true, theme: 'dark' });</script>
+
+<!-- FIXED: JSON-LD properly closed -->
+<script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Person",
@@ -40,6 +41,11 @@
   ]
 }
 </script>
+
+<!-- ADDED: Mermaid for Architecture Diagram -->
+<script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'dark' });</script>
+
 <style>
   :root{
     --bg:#eceef0; --bg-2:#e5e8ea; --card:#ffffff; --ink:#111214; --ink-2:#26292c; --sub:#5c6167;
@@ -119,7 +125,7 @@
   .line:nth-child(3) > span{animation-delay:.23s}
   @keyframes rise{to{transform:translateY(0)}}
 
-  .hero .role{font-size:clamp(15px,1.85vw,16.5px);color:var(--sub);max-width:560px;margin-bottom:26px;line-height:1.66}
+  .hero .role{font-size:clamp(15px,1.85vw,16.5px);color:var(--sub);max-width:560px;margin-bottom:26px;line-height:1.66; font-family: 'JetBrains Mono', monospace;}
   .hero .role b{color:var(--ink-2);font-weight:500}
   .meta-row{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--sub);margin-bottom:30px;padding-top:4px}
   .meta-row span{display:inline-flex;align-items:center;gap:7px}
@@ -127,7 +133,7 @@
   .meta-row span:first-child::before{display:none}
   .meta-row b{color:var(--ink-2);font-weight:500}
 
-  .photo-col{display:flex;justify-content:center;perspective:900px}
+  .photo-col{display:flex;flex-direction:column; justify-content:center; align-items:center; perspective:900px}
   .photo-frame{position:relative;width:196px;height:196px;border-radius:50%;transition:transform .4s var(--ease);transform-style:preserve-3d}
   .photo-frame::before{content:"";position:absolute;inset:-9px;border-radius:50%;border:1px solid var(--line-2);animation:spin 22s linear infinite;border-top-color:transparent;border-right-color:transparent}
   @keyframes spin{to{transform:rotate(360deg)}}
@@ -270,7 +276,7 @@
 
   @media(max-width:880px){
     .hero-grid{grid-template-columns:1fr;gap:34px}
-    .photo-col{order:-1;justify-content:flex-start}
+    .photo-col{order:-1;justify-content:flex-start; align-items:flex-start;}
     .photo,.photo-frame,.photo-fallback{width:150px;height:150px}
     .photo-fallback{font-size:38px}
     .stats{grid-template-columns:1fr 1fr}
@@ -300,6 +306,8 @@
     .line > span{transform:none}
     h2::after{transform:scaleX(1)}
   }
+  /* Typing cursor animation */
+  @keyframes blink { 50% { opacity: 0; } }
 </style>
 </head>
 <body>
@@ -353,9 +361,12 @@
           <span class="line"><span>that holds up</span></span>
           <span class="line"><span>under pressure.</span></span>
         </h1>
-                <p class="role" style="font-family: 'JetBrains Mono', monospace; min-height: 70px;">
+        
+        <!-- FIXED: Typing effect added here -->
+        <p class="role" style="min-height: 80px;">
           <span id="typed-text"></span><span style="animation: blink 1s step-end infinite;">_</span>
         </p>
+
         <div class="meta-row">
           <span><b>Available immediately</b></span>
           <span>Ingolstadt, Germany · <b>CET</b></span>
@@ -369,15 +380,18 @@
           <a class="btn" href="https://github.com/Tabish0007" target="_blank" rel="noopener">GitHub <span class="arw" aria-hidden="true">↗</span></a>
         </div>
       </div>
-          <div class="stats-card" style="margin-top: 20px;">
-        <img src="https://github-readme-stats.vercel.app/api?username=Tabish0007&show_icons=true&theme=transparent&hide_border=true&title_color=111214&text_color=5c6167&icon_color=111214" alt="GitHub Stats" style="width:100%; height:auto;">
-      </div>
-      <!-- RIGHT COLUMN: Photo -->
+
+      <!-- RIGHT COLUMN: Photo & Stats -->
       <div class="photo-col">
         <div class="photo-frame" id="tilt">
           <img class="photo" src="profile.jpg" alt="Portrait of Tabish Sayyed" width="196" height="196"
                onerror="this.style.display='none';document.getElementById('photoFallback').style.display='flex'">
           <div class="photo-fallback" id="photoFallback" aria-hidden="true">TS</div>
+        </div>
+        
+        <!-- ADDED: GitHub Stats Card -->
+        <div class="stats-card" style="margin-top: 30px; width: 100%;">
+          <img src="https://github-readme-stats.vercel.app/api?username=Tabish0007&show_icons=true&theme=transparent&hide_border=true&title_color=111214&text_color=5c6167&icon_color=111214" alt="GitHub Stats" style="width:100%; height:auto;">
         </div>
       </div>
 
@@ -429,6 +443,16 @@
         <div>
           <h3>Infer-broker: Multi-tenant GPU Inference</h3>
           <p>Built a self-service platform on Kubernetes to solve the "teams hoarding GPUs" problem. Implemented Kueue ClusterQueue admission for shared quotas, an OpenAI-compatible serving layer with scale-to-zero, and a chargeback engine that bills in EUR based on GPU-hours.</p>
+          
+          <!-- ADDED: Mermaid Diagram -->
+          <div class="mermaid" style="margin: 20px 0; background: transparent; text-align: center;">
+            graph LR
+              A[CLI] --> B[K8s Namespace]
+              B --> C[Kueue Queue]
+              C --> D[Inference Pods]
+              D --> E[Chargeback]
+          </div>
+
           <span class="result">Kubernetes</span><span class="result">Go / Python</span><span class="result">Kueue</span>
           <div><a class="btn" href="https://github.com/Tabish0007/Infer-broker" target="_blank" rel="noopener">View Repository <span aria-hidden="true">↗</span></a></div>
         </div>
@@ -499,13 +523,6 @@
         <div class="when">2026</div>
         <h3>Infer-broker</h3>
         <p>Multi-tenant GPU inference on Kubernetes with Kueue admission and per-team chargeback. Solves the "teams hoarding GPUs" problem. Built with Python, Go, and K8s.</p>
-                <div class="mermaid" style="margin: 20px 0; background: transparent; text-align: center;">
-          graph LR
-            A[CLI] --> B[K8s Namespace]
-            B --> C[Kueue Queue]
-            C --> D[Inference Pods]
-            D --> E[Chargeback]
-        </div>
         <div class="metrics"><span class="chip">Kubernetes</span><span class="chip">Kueue</span><span class="chip">Chargeback</span></div>
         <div class="tags"><span class="tag">Go</span><span class="tag">Python</span><span class="tag">K8s</span></div>
         <div class="foot"><a class="link" href="https://github.com/Tabish0007/Infer-broker" target="_blank" rel="noopener">View Repo <span class="arw" aria-hidden="true">↗</span></a></div>
@@ -648,6 +665,18 @@
 (function () {
   'use strict';
 
+  /* Typing Effect */
+  const text = "Platform Engineer building internal developer platforms and fixing core engines. Rust, Python, Kubernetes, AWS — focused on distributed systems, cloud cost, and deep-level debugging.";
+  let i = 0;
+  function typeWriter() {
+    if (i < text.length) {
+      document.getElementById("typed-text").innerHTML += text.charAt(i);
+      i++;
+      setTimeout(typeWriter, 25);
+    }
+  }
+  document.addEventListener("DOMContentLoaded", typeWriter);
+
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
@@ -789,20 +818,6 @@
   });
 })();
 </script>
-<script>
-  const text = "Platform Engineer building internal developer platforms and fixing core engines. Rust, Python, Kubernetes, AWS — focused on distributed systems, cloud cost, and deep-level debugging.";
-  let i = 0;
-  function typeWriter() {
-    if (i < text.length) {
-      document.getElementById("typed-text").innerHTML += text.charAt(i);
-      i++;
-      setTimeout(typeWriter, 25);
-    }
-  }
-  document.addEventListener("DOMContentLoaded", typeWriter);
-</script>
-<style>
-  @keyframes blink { 50% { opacity: 0; } }
-</style>
+
 </body>
 </html>
