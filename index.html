@@ -17,7 +17,8 @@
 <meta name="twitter:description" content="Platform infrastructure that holds up under pressure.">
 <meta name="twitter:image" content="https://tabishsayyed.shipstatic.com/og.png">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23111214'/><text x='50' y='69' font-size='46' font-family='Helvetica' font-weight='bold' text-anchor='middle' fill='%23fff'>TS</text></svg>">
-<script type="application/ld+json">
+<script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'dark' });</script>
 {
   "@context": "https://schema.org",
   "@type": "Person",
@@ -352,8 +353,9 @@
           <span class="line"><span>that holds up</span></span>
           <span class="line"><span>under pressure.</span></span>
         </h1>
-        <p class="role">Platform Engineer building internal developer platforms and fixing core engines. <b>Rust, Python, Kubernetes, AWS</b> — focused on distributed systems, cloud cost, and deep-level debugging. I merge code into the Delta Lake kernel and build GPU chargeback systems.</p>
-
+                <p class="role" style="font-family: 'JetBrains Mono', monospace; min-height: 70px;">
+          <span id="typed-text"></span><span style="animation: blink 1s step-end infinite;">_</span>
+        </p>
         <div class="meta-row">
           <span><b>Available immediately</b></span>
           <span>Ingolstadt, Germany · <b>CET</b></span>
@@ -367,7 +369,9 @@
           <a class="btn" href="https://github.com/Tabish0007" target="_blank" rel="noopener">GitHub <span class="arw" aria-hidden="true">↗</span></a>
         </div>
       </div>
-
+          <div class="stats-card" style="margin-top: 20px;">
+        <img src="https://github-readme-stats.vercel.app/api?username=Tabish0007&show_icons=true&theme=transparent&hide_border=true&title_color=111214&text_color=5c6167&icon_color=111214" alt="GitHub Stats" style="width:100%; height:auto;">
+      </div>
       <!-- RIGHT COLUMN: Photo -->
       <div class="photo-col">
         <div class="photo-frame" id="tilt">
@@ -495,6 +499,13 @@
         <div class="when">2026</div>
         <h3>Infer-broker</h3>
         <p>Multi-tenant GPU inference on Kubernetes with Kueue admission and per-team chargeback. Solves the "teams hoarding GPUs" problem. Built with Python, Go, and K8s.</p>
+                <div class="mermaid" style="margin: 20px 0; background: transparent; text-align: center;">
+          graph LR
+            A[CLI] --> B[K8s Namespace]
+            B --> C[Kueue Queue]
+            C --> D[Inference Pods]
+            D --> E[Chargeback]
+        </div>
         <div class="metrics"><span class="chip">Kubernetes</span><span class="chip">Kueue</span><span class="chip">Chargeback</span></div>
         <div class="tags"><span class="tag">Go</span><span class="tag">Python</span><span class="tag">K8s</span></div>
         <div class="foot"><a class="link" href="https://github.com/Tabish0007/Infer-broker" target="_blank" rel="noopener">View Repo <span class="arw" aria-hidden="true">↗</span></a></div>
@@ -778,6 +789,20 @@
   });
 })();
 </script>
-
+<script>
+  const text = "Platform Engineer building internal developer platforms and fixing core engines. Rust, Python, Kubernetes, AWS — focused on distributed systems, cloud cost, and deep-level debugging.";
+  let i = 0;
+  function typeWriter() {
+    if (i < text.length) {
+      document.getElementById("typed-text").innerHTML += text.charAt(i);
+      i++;
+      setTimeout(typeWriter, 25);
+    }
+  }
+  document.addEventListener("DOMContentLoaded", typeWriter);
+</script>
+<style>
+  @keyframes blink { 50% { opacity: 0; } }
+</style>
 </body>
 </html>
