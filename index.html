@@ -283,6 +283,41 @@
     h2::after{transform:scaleX(1)}
   }
   @keyframes blink { 50% { opacity: 0; } }
+  
+
+  /* IPFS Badge Styling */
+  .ipfs-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(17,18,20,0.05);
+    border: 1px solid var(--line);
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-2) !important;
+    letter-spacing: 0.03em;
+    transition: background 0.3s ease, border-color 0.3s ease;
+  }
+  .ipfs-badge:hover {
+    background: rgba(17,18,20,0.1);
+    border-color: var(--ink-2);
+  }
+  .ipfs-badge .dot {
+    width: 6px;
+    height: 6px;
+    background-color: #1f9d55;
+    border-radius: 50%;
+    box-shadow: 0 0 0 0 rgba(31, 157, 85, 0.7);
+    animation: pulse-badge 2s infinite;
+  }
+  @keyframes pulse-badge {
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(31, 157, 85, 0.7); }
+    70% { transform: scale(1); box-shadow: 0 0 0 4px rgba(31, 157, 85, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(31, 157, 85, 0); }
+  }
+</style>
 </style>
 </head>
 <body>
