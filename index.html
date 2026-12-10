@@ -20,7 +20,7 @@
 
 <!-- Mermaid for Architecture Diagram -->
 <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
-<script>mermaid.initialize({ startOnLoad: true, theme: 'dark' });</script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 
 <style>
   :root{
@@ -41,6 +41,27 @@
   .in h2::after{transform:scaleX(1)}
   .lead{color:var(--sub);max-width:660px;margin-bottom:34px;font-size:15.5px}
   :focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
+
+    /* Mermaid Diagram Styling */
+  .mermaid {
+    background: rgba(255, 255, 255, 0.03) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 10px;
+  }
+  .mermaid .node rect {
+    fill: #26292c !important; /* Dark grey box */
+    stroke: #5c6167 !important; /* Lighter border */
+    stroke-width: 1.5px;
+  }
+  .mermaid .node text {
+    fill: #f2f3f4 !important; /* White text */
+    font-weight: 500;
+  }
+  .mermaid .edgePath path {
+    stroke: #8f959b !important; /* Lighter arrows */
+    stroke-width: 2px;
+  }
 
   #progress{position:fixed;top:0;left:0;height:2px;width:100%;z-index:70;background:var(--ink);transform:scaleX(0);transform-origin:0 50%;will-change:transform}
 
@@ -399,9 +420,7 @@
         
         <!-- ADDED: GitHub Stats Card (Static URL format) -->
         <div class="stats-card" style="margin-top: 30px; width: 100%;">
-          <img src="https://github-readme-stats.vercel.app/api?username=Tabish0007&show_icons=true&theme=transparent&hide_border=true&title_color=111214&text_color=5c6167&icon_color=111214&count_private=true" alt="Tabish's GitHub Stats" style="width:100%; height:auto;">
-        </div>
-      </div>
+          <img src="https://github-readme-stats.vercel.app/api?username=Tabish0007&show_icons=true&theme=transparent&hide_border=true&title_color=111214&text_color=5c6167&icon_color=111214&count_private=true&include_all_commits=true" alt="Tabish's GitHub Stats" style="width:100%; height:auto; border-radius: 8px;">
 
     </div>
 
@@ -486,9 +505,11 @@
         <h3>Data &amp; Business Intelligence Engineer</h3>
         <div class="meta">BSH Hausgeräte GmbH (Bosch Group) · Munich, Germany · Mar 2025 – Sep 2026</div>
         <ul>
-          <li>Built a Python Data Quality Notification System (DQNS) monitoring 40+ Airflow DAGs and 30+ SAP Datasphere task chains; reduced pipeline retry rates by <b>66%</b> and achieved <b>91–94%</b> anomaly-detection accuracy.</li>
-          <li>Optimized Airflow, SQL and AWS Redshift ETL/ELT workflows and quality checks, cutting cloud costs from <b>€3,000 to €1,270/month (~58%)</b>.</li>
-          <li>Delivered BI dashboards on Redshift for enterprise stakeholders.</li>
+                    <li><b>Cloud Infrastructure &amp; FinOps Optimization:</b> Led the technical migration of Apache Airflow DAG executions from EC2 to AWS ECS Fargate, scaling down worker nodes and decommissioning idle resources to sustainably reduce monthly cloud operating costs by <b>~58%</b> (from €3,000 to €1,270).</li>
+          <li><b>End-to-End Platform Engineering (DQNS):</b> Independently architected, developed, and deployed a modular Data Quality Notification System (DQNS) using Python, SQL, Apache Airflow, AWS Redshift, and SAP Datasphere to automate pipeline monitoring and proactive incident management.</li>
+          <li><b>Production Pipeline Observability:</b> Integrated automated Level-1 and Level-2 infrastructure and data quality validations across <b>40+</b> production Apache Airflow DAGs and <b>30+</b> SAP Datasphere task chains, ensuring high data reliability across enterprise analytics workflows.</li>
+          <li><b>Cross-Functional Architecture &amp; Documentation:</b> Collaborated across platform engineering teams (AWS, SAP Datasphere) and data owners to drive requirements engineering, manage Jira backlogs (Epics, User Stories), and author comprehensive technical documentation across Confluence.</li>
+          <li><b>Enterprise Analytics Delivery:</b> Engineered, tested, and maintained production data solutions supporting high-volume Direct-to-Consumer (D2C) and Order-turnover-analysis (OTA) analytics use cases.</li>
         </ul>
         <div class="stack"><span class="tag">Airflow</span><span class="tag">Python</span><span class="tag">Redshift</span><span class="tag">SQL</span><span class="tag">SAP Datasphere</span><span class="tag">AWS</span></div>
       </article>
